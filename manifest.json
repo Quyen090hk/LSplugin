@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "LSplugin",
+  "version": "1.0.0",
+  "description": "基于 WebGPU 的轻量级网页视频流增强插件",
+  "action": {
+    "default_popup": "index.html"
+  },
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.ts"]
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ]
+}
